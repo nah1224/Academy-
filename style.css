@@ -1,0 +1,1554 @@
+/* =====================================
+   1. GENERAL STYLES
+===================================== */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html, body {
+    min-height: 100%;
+    max-width: 100%;
+    overflow-x: hidden;
+}
+
+body {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    font-family: Arial, sans-serif;
+    background-color: #fffaf3;
+    color: #3e2723;
+    line-height: 1.6;
+}
+
+img {
+    max-width: 100%;
+}
+
+footer {
+    margin-top: auto;
+    width: 100%;
+    background-color: #3e2723;
+    color: white;
+    text-align: center;
+    padding: 25px 15px;
+    line-height: 2;
+}
+
+
+/* =====================================
+   2. NAVIGATION BAR
+===================================== */
+
+.site-header {
+    position: relative;
+    z-index: 2000;
+    width: 100%;
+    min-height: 85px;
+    background-color: #3e2723;
+}
+
+.navbar {
+    max-width: 1200px;
+    min-height: 85px;
+    margin: auto;
+    padding: 15px 30px;
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+    gap: 15px;
+}
+
+.logo {
+    order: 1;
+    color: #f5d6a5;
+    font-size: 27px;
+    font-weight: bold;
+    text-decoration: none;
+    white-space: nowrap;
+}
+
+/* Hamburger button */
+
+.menu-toggle {
+    order: 0;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    align-items: flex-start;
+    position: relative;
+    width: 85px;
+    height: 35px;
+    padding: 4px 0;
+    margin: 0;
+    flex-shrink: 0;
+    background: transparent;
+    border: none;
+    cursor: pointer;
+}
+
+.menu-toggle span {
+    display: block;
+    width: 28px;
+    height: 3px;
+    background-color: #f5d6a5;
+    border-radius: 3px;
+}
+
+/* MENU label */
+
+.menu-toggle::after {
+    content: "MENU";
+    position: absolute;
+    left: 38px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: #f5d6a5;
+    font-size: 14px;
+    font-weight: bold;
+}
+
+/* Left sidebar */
+
+.site-header .nav-links {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    position: fixed;
+    top: 85px;
+    left: 0;
+    width: 260px;
+    max-width: 80vw;
+    height: calc(100vh - 85px);
+    padding: 20px;
+    margin: 0;
+    list-style: none;
+    background-color: #3e2723;
+    box-shadow: 5px 5px 15px rgba(0, 0, 0, 0.2);
+    overflow-y: auto;
+    transform: translateX(-105%);
+    visibility: hidden;
+    transition: transform 0.3s ease, visibility 0.3s ease;
+    z-index: 2001;
+}
+
+.site-header .nav-links.show {
+    transform: translateX(0);
+    visibility: visible;
+}
+
+.site-header .nav-links li {
+    width: 100%;
+    list-style: none;
+}
+
+.site-header .nav-links a {
+    display: block;
+    width: 100%;
+    padding: 14px 10px;
+    color: white;
+    text-decoration: none;
+    font-size: 15px;
+    font-weight: 500;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.15);
+    transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+.site-header .nav-links a:hover {
+    color: #f5d6a5;
+    background-color: #8b5e3c;
+}
+
+/* Desktop: push main and footer right when sidebar opens */
+
+@media screen and (min-width: 851px) {
+    body > main,
+    body > footer {
+        transition: margin-left 0.3s ease, width 0.3s ease;
+    }
+
+    body.menu-open > main,
+    body.menu-open > footer {
+        margin-left: 260px;
+        width: calc(100% - 260px);
+    }
+}
+
+/* Mobile sidebar dimensions */
+
+@media screen and (max-width: 850px) {
+    .site-header {
+        min-height: 90px;
+    }
+
+    .navbar {
+        min-height: 90px;
+        padding: 12px 20px;
+        gap: 10px;
+    }
+
+    .logo {
+        font-size: 23px;
+    }
+
+    .site-header .nav-links {
+        top: 90px;
+        width: 240px;
+        max-width: 80vw;
+        height: calc(100vh - 90px);
+    }
+
+    /* Do not move or squeeze page content on mobile */
+    body.menu-open > main,
+    body.menu-open > footer {
+        margin-left: 0;
+        width: 100%;
+    }
+}
+
+
+/* =====================================
+   3. HOMEPAGE HERO SECTION
+===================================== */
+
+.hero {
+    width: 100%;
+    min-height: clamp(500px, 75vh, 850px);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 40px 20px;
+    background:
+        linear-gradient(
+            rgba(0, 0, 0, 0.55),
+            rgba(0, 0, 0, 0.55)
+        ),
+        url("Coffee.jpg");
+    background-size: cover;
+    background-position: center;
+}
+
+.hero-content {
+    color: white;
+    max-width: 850px;
+    padding: 20px;
+}
+
+.hero-content h2 {
+    font-size: clamp(40px, 4vw, 58px);
+    margin-bottom: 20px;
+}
+
+.hero-content p {
+    font-size: clamp(18px, 1.5vw, 22px);
+    line-height: 1.7;
+    margin-bottom: 30px;
+}
+
+
+/* =====================================
+   4. BUTTONS
+===================================== */
+
+.btn {
+    display: inline-block;
+    background-color: #c58b4e;
+    color: white;
+    padding: 14px 28px;
+    text-decoration: none;
+    border-radius: 5px;
+    transition: background-color 0.3s ease;
+}
+
+.btn:hover {
+    background-color: #a66e35;
+}
+
+
+/* =====================================
+   5. HOMEPAGE INTRODUCTION
+===================================== */
+
+.introduction {
+    width: 100%;
+    max-width: 1100px;
+    margin: 60px auto;
+    padding: 45px 25px;
+    text-align: center;
+}
+
+.introduction h2 {
+    font-size: 32px;
+    margin-bottom: 20px;
+}
+
+.introduction p {
+    font-size: 18px;
+    line-height: 1.8;
+}
+
+
+/* =====================================
+   6. ABOUT PAGE
+===================================== */
+
+.about-section {
+    max-width: 900px;
+    margin: 50px auto;
+    padding: 30px 20px;
+    text-align: center;
+}
+
+.about-section h2 {
+    font-size: 36px;
+    margin-bottom: 25px;
+    color: #3e2723;
+}
+
+.about-section h3 {
+    font-size: 26px;
+    margin-top: 30px;
+    margin-bottom: 15px;
+    color: #8b5e3c;
+}
+
+.about-section p {
+    font-size: 18px;
+    line-height: 1.8;
+    margin-bottom: 20px;
+}
+
+
+/* =====================================
+   7. MENU PAGE
+===================================== */
+
+.menu-section {
+    max-width: 1100px;
+    margin: 50px auto;
+    padding: 30px 20px;
+    text-align: center;
+}
+
+.menu-section h2 {
+    font-size: 36px;
+    margin-bottom: 15px;
+}
+
+.menu-intro {
+    font-size: 18px;
+    line-height: 1.7;
+    margin-bottom: 40px;
+}
+
+.menu-page {
+    max-width: 1200px;
+    margin: auto;
+    padding: 40px 20px;
+}
+
+.menu-heading {
+    text-align: center;
+    margin-bottom: 35px;
+}
+
+.menu-heading h2 {
+    color: #6b4226;
+    font-size: 32px;
+}
+
+.menu-category {
+    font-size: 28px;
+    color: #8b5e3c;
+    margin: 35px 0 20px;
+    border-bottom: 2px solid #c58b4e;
+    padding-bottom: 10px;
+}
+
+.menu-category h3 {
+    color: #6b4226;
+    border-bottom: 2px solid #b58a55;
+    padding-bottom: 10px;
+    margin-bottom: 22px;
+}
+
+.menu-container {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 20px;
+}
+
+.menu-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+    gap: 22px;
+}
+
+.menu-item {
+    background-color: white;
+    width: 300px;
+    padding: 25px;
+    border-radius: 10px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+    text-align: left;
+    transition: transform 0.3s ease;
+}
+
+.menu-item:hover {
+    transform: translateY(-5px);
+}
+
+.menu-item img {
+    width: 100%;
+    height: 220px;
+    object-fit: cover;
+    display: block;
+    border-radius: 10px;
+    margin-bottom: 15px;
+}
+
+.menu-grid .menu-item {
+    width: auto;
+    padding: 0 0 18px;
+    overflow: hidden;
+}
+
+.menu-grid .menu-item img {
+    height: 180px;
+    border-radius: 0;
+}
+
+.menu-item h4 {
+    font-size: 22px;
+    margin: 12px 15px;
+    color: #3e2723;
+}
+
+.menu-item p {
+    font-size: 16px;
+    line-height: 1.6;
+    margin: 0 15px 15px;
+}
+
+.menu-grid .menu-item p {
+    color: #777;
+    font-size: 14px;
+    min-height: 38px;
+}
+
+.menu-item span,
+.menu-item .price {
+    display: block;
+    font-size: 18px;
+    font-weight: bold;
+    color: #a66e35;
+    margin: 0 15px 12px;
+}
+
+.menu-item label {
+    display: block;
+    margin: 12px 15px;
+}
+
+.menu-item input,
+.menu-item .quantity {
+    width: 65px;
+    padding: 8px;
+    margin: 0 15px 12px;
+    border: 1px solid #ccc;
+    border-radius: 6px;
+}
+
+.menu-item .add-to-order {
+    display: block;
+    width: calc(100% - 30px);
+    margin: 0 15px;
+    padding: 11px;
+    background: #8b5e3c;
+    color: white;
+    border: none;
+    border-radius: 7px;
+    cursor: pointer;
+    font-weight: bold;
+}
+
+.menu-item .add-to-order:hover {
+    background: #68432d;
+}
+
+
+/* =====================================
+   8. ORDERING SYSTEM
+===================================== */
+
+.add-to-order,
+#submitOrder {
+    display: block;
+    margin-top: 15px;
+    padding: 10px 16px;
+    border: none;
+    border-radius: 5px;
+    background-color: #8b5e3c;
+    color: white;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+}
+
+.add-to-order:hover,
+#submitOrder:hover {
+    background-color: #5d4037;
+}
+
+.order-section {
+    max-width: 1100px;
+    margin: 40px auto;
+    padding: 30px 20px;
+}
+
+.order-section label,
+.order-section select,
+.order-section textarea {
+    display: block;
+    margin: 10px 0;
+}
+
+.order-section select,
+.order-section textarea {
+    width: 100%;
+    max-width: 400px;
+    padding: 10px;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+}
+
+#orderSection,
+#orderConfirmation {
+    max-width: 850px;
+    margin: 40px auto;
+    padding: 25px;
+    background: #fff;
+    border-radius: 12px;
+    box-shadow: 0 3px 15px rgba(0, 0, 0, 0.09);
+}
+
+#orderSection h2,
+#orderConfirmation h2 {
+    color: #6b4226;
+    margin-bottom: 20px;
+}
+
+.order-form-group {
+    margin-bottom: 20px;
+}
+
+.order-form-group label {
+    display: block;
+    font-weight: 600;
+    color: #49352b;
+    margin-bottom: 8px;
+}
+
+.order-form-group select,
+.order-form-group textarea {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #ccc;
+    border-radius: 7px;
+    box-sizing: border-box;
+    font-size: 15px;
+}
+
+#tableChoice {
+    margin-top: 15px;
+}
+
+.order-table-wrapper {
+    overflow-x: auto;
+    margin: 20px 0;
+}
+
+.order-table,
+#orderSection table {
+    width: 100%;
+    border-collapse: collapse;
+    min-width: 450px;
+    margin: 25px 0;
+    background: white;
+}
+
+.order-table th,
+.order-table td,
+#orderSection th,
+#orderSection td {
+    border: 1px solid #ddd;
+    padding: 12px;
+    text-align: left;
+}
+
+.order-table th {
+    background: #3e2723;
+    color: white;
+}
+
+#orderSection th {
+    background: #f5eee7;
+    color: #49352b;
+}
+
+#orderTotal {
+    color: #8b5e3c;
+    font-size: 20px;
+    font-weight: bold;
+}
+
+#submitOrder,
+#newOrderButton {
+    background: #8b5e3c;
+    color: white;
+    border: none;
+    padding: 13px 22px;
+    border-radius: 7px;
+    cursor: pointer;
+    font-size: 15px;
+    font-weight: bold;
+}
+
+#submitOrder:hover,
+#newOrderButton:hover {
+    background: #68432d;
+}
+
+#orderMessage {
+    margin-top: 15px;
+}
+
+.order-confirmation {
+    margin-top: 24px;
+    padding: 22px;
+    border: 1px solid #d8c4b2;
+    border-left: 5px solid #805638;
+    border-radius: 10px;
+    background: #fffaf5;
+    color: #3b261f;
+}
+
+.order-confirmation h3 {
+    margin-top: 0;
+}
+
+.order-confirmation li {
+    margin: 8px 0;
+}
+
+.order-confirmation[hidden] {
+    display: none;
+}
+
+#orderConfirmation {
+    line-height: 1.8;
+}
+
+#confirmedOrderDetails {
+    background: #fffaf5;
+    padding: 18px;
+    border-radius: 8px;
+    margin-bottom: 20px;
+}
+
+
+/* =====================================
+   9. PAYMENT RECEIPT UPLOAD
+===================================== */
+
+#paymentReceipt {
+    display: block;
+    width: 100%;
+    max-width: 100%;
+    padding: 14px;
+    margin: 12px 0;
+    background: #fff;
+    border: 2px dashed #b58a55;
+    border-radius: 10px;
+    font-family: Arial, sans-serif;
+    font-size: 15px;
+    color: #49352b;
+    cursor: pointer;
+}
+
+#paymentReceipt::file-selector-button {
+    background: #8b5e3c;
+    color: white;
+    border: none;
+    border-radius: 7px;
+    padding: 11px 18px;
+    margin-right: 12px;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.3s ease;
+}
+
+#paymentReceipt::file-selector-button:hover {
+    background: #68432d;
+}
+
+.receipt-upload-text {
+    color: #777;
+    font-size: 13px;
+    line-height: 1.6;
+    margin-top: 10px;
+}
+
+#receiptMessage {
+    font-size: 13px;
+    margin-top: 10px;
+}
+
+.receipt-upload-box {
+    background: #fffaf5;
+    border: 1px solid #ead9c6;
+    border-radius: 10px;
+    padding: 18px;
+    margin-top: 15px;
+}
+
+.receipt-upload-box label {
+    display: block;
+    font-weight: 600;
+    color: #49352b;
+    margin-bottom: 10px;
+}
+
+.payment-details {
+    background: #f8f2ec;
+    border-left: 4px solid #8b5e3c;
+    padding: 15px;
+    border-radius: 7px;
+    margin-top: 12px;
+}
+
+.payment-details p {
+    margin: 7px 0;
+}
+
+
+/* =====================================
+   10. COFFEE DETAILS PAGE
+===================================== */
+
+.coffee-details {
+    max-width: 1000px;
+    margin: 50px auto;
+    padding: 30px 20px;
+    text-align: center;
+}
+
+.coffee-details h2 {
+    font-size: 36px;
+    margin-bottom: 20px;
+}
+
+.coffee-intro {
+    font-size: 18px;
+    line-height: 1.8;
+    margin-bottom: 40px;
+}
+
+.coffee-type {
+    background-color: white;
+    padding: 25px;
+    margin: 25px 0;
+    border-radius: 10px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+    text-align: left;
+}
+
+.coffee-type h3 {
+    font-size: 24px;
+    color: #8b5e3c;
+    margin-bottom: 15px;
+}
+
+.coffee-type p {
+    font-size: 17px;
+    line-height: 1.8;
+}
+
+
+/* =====================================
+   11. GALLERY PAGE
+===================================== */
+
+.gallery-section {
+    max-width: 1200px;
+    margin: auto;
+    padding: 50px 20px;
+}
+
+.gallery-heading {
+    text-align: center;
+    margin-bottom: 40px;
+}
+
+.gallery-heading h2 {
+    color: #6b4226;
+    font-size: 34px;
+    margin-bottom: 12px;
+}
+
+.gallery-intro {
+    color: #777;
+    font-size: 16px;
+    max-width: 650px;
+    line-height: 1.7;
+    margin: auto;
+}
+
+.gallery-container {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 25px;
+}
+
+.gallery-item {
+    background: white;
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.gallery-item:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 8px 22px rgba(0, 0, 0, 0.14);
+}
+
+.gallery-item img {
+    width: 100%;
+    height: 240px;
+    display: block;
+    object-fit: cover;
+    transition: transform 0.4s ease;
+}
+
+.gallery-item:hover img {
+    transform: scale(1.04);
+}
+
+.gallery-item h3 {
+    color: #6b4226;
+    font-size: 18px;
+    padding: 16px;
+    margin: 0;
+    text-align: center;
+}
+
+.gallery-footer-text {
+    text-align: center;
+    margin-top: 45px;
+    color: #777;
+    line-height: 1.7;
+}
+
+
+/* =====================================
+   12. SERVICES PAGE
+===================================== */
+
+.services-section {
+    max-width: 1100px;
+    margin: 50px auto;
+    padding: 30px 20px;
+    text-align: center;
+}
+
+.services-section h2 {
+    font-size: 36px;
+    margin-bottom: 20px;
+}
+
+.services-intro {
+    font-size: 18px;
+    line-height: 1.8;
+    margin-bottom: 40px;
+}
+
+.services-container {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 25px;
+}
+
+.service-card {
+    background-color: white;
+    padding: 30px;
+    border-radius: 10px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+    text-align: left;
+}
+
+.service-card h3 {
+    font-size: 23px;
+    color: #8b5e3c;
+    margin-bottom: 15px;
+}
+
+.service-card p {
+    font-size: 17px;
+    line-height: 1.8;
+}
+
+
+/* =====================================
+   13. CONTACT PAGE
+===================================== */
+
+.contact-section {
+    background-color: #fffaf3;
+    padding: 70px 6%;
+}
+
+.contact-heading {
+    text-align: center;
+    margin-bottom: 45px;
+}
+
+.contact-heading h2 {
+    color: #3e2723;
+    font-size: 38px;
+    margin-bottom: 12px;
+}
+
+.contact-heading p {
+    color: #6d5147;
+    font-size: 17px;
+    line-height: 1.7;
+}
+
+.contact-container {
+    max-width: 1100px;
+    margin: auto;
+    display: grid;
+    grid-template-columns: 0.85fr 1.15fr;
+    gap: 30px;
+    align-items: stretch;
+}
+
+/* Contact Information */
+
+.contact-info {
+    background-color: #3e2723;
+    color: #fffaf3;
+    padding: 35px;
+    border-radius: 12px;
+}
+
+.contact-info h3 {
+    color: #f5d6a5;
+    font-size: 25px;
+    margin-bottom: 15px;
+}
+
+.contact-description {
+    line-height: 1.7;
+    margin-bottom: 25px;
+    color: #f3e5d8;
+}
+
+.contact-detail {
+    margin-bottom: 23px;
+    padding-bottom: 15px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.15);
+}
+
+.contact-detail h4 {
+    color: #f5d6a5;
+    font-size: 17px;
+    margin-bottom: 7px;
+}
+
+.contact-detail p {
+    color: #fffaf3;
+    line-height: 1.6;
+    margin: 4px 0;
+}
+
+.contact-detail a {
+    color: #fffaf3;
+    text-decoration: none;
+}
+
+.contact-detail a:hover {
+    color: #f5d6a5;
+}
+
+/* Contact Form */
+
+.contact-form {
+    background-color: white;
+    padding: 35px;
+    border-radius: 12px;
+    box-shadow: 0 5px 22px rgba(62, 39, 35, 0.10);
+}
+
+.contact-form h3 {
+    color: #3e2723;
+    font-size: 25px;
+    margin-bottom: 12px;
+}
+
+.contact-form > p {
+    color: #6d5147;
+    line-height: 1.6;
+    margin-bottom: 22px;
+}
+
+.contact-form form {
+    display: flex;
+    flex-direction: column;
+}
+
+.contact-form label {
+    color: #3e2723;
+    font-weight: bold;
+    margin: 12px 0 8px;
+}
+
+.contact-form input,
+.contact-form textarea {
+    width: 100%;
+    box-sizing: border-box;
+    padding: 13px 14px;
+    margin-bottom: 20px;
+    border: 1px solid #d8c8ba;
+    border-radius: 7px;
+    font-size: 15px;
+    font-family: inherit;
+    background-color: #fffaf3;
+    color: #3e2723;
+}
+
+.contact-form input:focus,
+.contact-form textarea:focus {
+    outline: none;
+    border-color: #a8784e;
+    box-shadow: 0 0 0 2px rgba(168, 120, 78, 0.15);
+}
+
+.contact-form textarea {
+    resize: vertical;
+}
+
+.contact-form button {
+    background-color: #a8784e;
+    color: white;
+    border: none;
+    padding: 15px;
+    border-radius: 7px;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+}
+
+.contact-form button:hover {
+    background-color: #3e2723;
+}
+
+.contact-notice {
+    font-size: 13px;
+    color: #806b60;
+    line-height: 1.6;
+    margin-top: 18px;
+}
+
+
+/* =====================================
+   14. FAQ PAGE
+===================================== */
+
+.faq-section {
+    max-width: 1000px;
+    margin: 50px auto;
+    padding: 30px 20px;
+}
+
+.faq-section h2 {
+    font-size: 36px;
+    text-align: center;
+    margin-bottom: 20px;
+}
+
+.faq-intro {
+    font-size: 18px;
+    text-align: center;
+    margin-bottom: 40px;
+}
+
+.faq-item {
+    background-color: white;
+    padding: 25px;
+    margin-bottom: 20px;
+    border-radius: 10px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+}
+
+.faq-item h3 {
+    font-size: 21px;
+    color: #8b5e3c;
+    margin-bottom: 12px;
+}
+
+.faq-item p {
+    font-size: 17px;
+    line-height: 1.8;
+}
+
+
+/* =====================================
+   15. FLOATING CUSTOMER SUPPORT BUTTON
+===================================== */
+
+.telegram-support {
+    position: fixed;
+    bottom: 25px;
+    right: 25px;
+    z-index: 1500;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    background-color: #f5d6a5;
+    color: #3e2723;
+    padding: 13px 19px;
+    border: 1px solid #d6a968;
+    border-radius: 50px;
+    text-decoration: none;
+    font-weight: 600;
+    font-size: 14px;
+    box-shadow: 0 5px 18px rgba(62, 39, 35, 0.25);
+    transition: all 0.3s ease;
+}
+
+.telegram-support:hover {
+    background-color: #e8bd78;
+    color: #3e2723;
+    transform: translateY(-4px);
+    box-shadow: 0 8px 20px rgba(62, 39, 35, 0.3);
+}
+
+.support-icon {
+    width: 23px;
+    height: 23px;
+    flex-shrink: 0;
+}
+
+.support-text {
+    font-size: 14px;
+}
+
+
+/* =====================================
+   16. RESPONSIVE DESIGN
+===================================== */
+
+/* Tablets and smaller screens */
+
+@media screen and (max-width: 850px) {
+
+    .hero {
+        min-height: 550px;
+        padding: 35px 15px;
+    }
+
+    .hero-content h2 {
+        font-size: 32px;
+    }
+
+    .hero-content p {
+        font-size: 16px;
+    }
+
+    .introduction {
+        margin: 35px auto;
+        padding: 20px;
+    }
+
+    .introduction h2 {
+        font-size: 27px;
+    }
+
+    .introduction p {
+        font-size: 16px;
+    }
+
+    .about-section {
+        margin: 25px auto;
+        padding: 25px 20px;
+    }
+
+    .about-section h2 {
+        font-size: 28px;
+    }
+
+    .about-section h3 {
+        font-size: 23px;
+    }
+
+    .about-section p {
+        font-size: 16px;
+    }
+
+    .menu-section {
+        margin: 25px auto;
+        padding: 20px;
+    }
+
+    .menu-section h2 {
+        font-size: 30px;
+    }
+
+    .menu-intro {
+        font-size: 16px;
+    }
+
+    .menu-category {
+        font-size: 24px;
+    }
+
+    .menu-item {
+        width: 100%;
+        max-width: 350px;
+    }
+
+    .coffee-details {
+        margin: 25px auto;
+        padding: 20px;
+    }
+
+    .coffee-details h2 {
+        font-size: 28px;
+    }
+
+    .coffee-intro {
+        font-size: 16px;
+    }
+
+    .coffee-type h3 {
+        font-size: 21px;
+    }
+
+    .coffee-type p {
+        font-size: 16px;
+    }
+
+    .gallery-section {
+        margin: 25px auto;
+    }
+
+    .gallery-container {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .services-section {
+        margin: 25px auto;
+        padding: 20px;
+    }
+
+    .services-section h2 {
+        font-size: 28px;
+    }
+
+    .services-intro {
+        font-size: 16px;
+    }
+
+    .service-card {
+        padding: 25px;
+    }
+
+    .service-card h3 {
+        font-size: 21px;
+    }
+
+    .service-card p {
+        font-size: 16px;
+    }
+
+    .contact-section {
+        padding: 45px 18px;
+    }
+
+    .contact-heading h2 {
+        font-size: 30px;
+    }
+
+    .contact-heading p {
+        font-size: 15px;
+    }
+
+    .contact-container {
+        grid-template-columns: 1fr;
+        gap: 22px;
+    }
+
+    .contact-info,
+    .contact-form {
+        padding: 25px 20px;
+    }
+
+    .contact-info h3,
+    .contact-form h3 {
+        font-size: 22px;
+    }
+
+    .faq-section {
+        margin: 25px auto;
+        padding: 20px;
+    }
+
+    .faq-section h2 {
+        font-size: 28px;
+    }
+
+    .faq-intro {
+        font-size: 16px;
+    }
+
+    .faq-item {
+        padding: 20px;
+    }
+
+    .faq-item h3 {
+        font-size: 19px;
+    }
+
+    .faq-item p {
+        font-size: 16px;
+    }
+}
+
+
+/* Gallery: small screens */
+
+@media screen and (max-width: 550px) {
+
+    .gallery-section {
+        padding: 35px 15px;
+    }
+
+    .gallery-heading h2 {
+        font-size: 27px;
+    }
+
+    .gallery-container {
+        grid-template-columns: 1fr;
+        gap: 20px;
+    }
+
+    .gallery-item img {
+        height: 230px;
+    }
+}
+
+
+/* Ordering table: small screens */
+
+@media screen and (max-width: 600px) {
+
+    .order-table {
+        font-size: 13px;
+    }
+
+    .order-table th,
+    .order-table td {
+        padding: 6px;
+    }
+
+    .menu-page {
+        padding: 25px 12px;
+    }
+
+    .menu-heading h2 {
+        font-size: 26px;
+    }
+
+    #orderSection,
+    #orderConfirmation {
+        padding: 18px;
+        margin: 25px 10px;
+    }
+
+    #paymentReceipt {
+        font-size: 12px;
+    }
+
+    #paymentReceipt::file-selector-button {
+        padding: 9px 10px;
+        font-size: 12px;
+    }
+
+    .telegram-support {
+        bottom: 18px;
+        right: 15px;
+        padding: 12px 16px;
+    }
+}
+
+
+/* Very small phones */
+
+@media screen and (max-width: 400px) {
+
+    .navbar {
+        padding: 10px;
+        gap: 5px;
+    }
+
+    .menu-toggle {
+        width: 80px;
+    }
+
+    .logo {
+        font-size: 20px;
+    }
+
+    .hero {
+        min-height: 480px;
+    }
+
+    .hero-content h2 {
+        font-size: 27px;
+    }
+
+    .btn {
+        padding: 12px 20px;
+    }
+}
+/* =====================================
+   FINAL SIDEBAR & MAIN LAYOUT FIX
+===================================== */
+
+html,
+body {
+    max-width: 100% !important;
+    overflow-x: hidden !important;
+}
+
+main,
+section,
+header,
+footer,
+.hero,
+.hero-content,
+.introduction,
+.menu-page,
+.gallery-section,
+.services-section,
+.contact-section,
+.faq-section {
+    max-width: 100%;
+}
+
+/* Floating support button stays below open sidebar */
+.telegram-support {
+    z-index: 1500 !important;
+}
+
+/* Sidebar on the left */
+.site-header .nav-links {
+    z-index: 2500 !important;
+}
+
+/* Wide screens (> 850px): sidebar on left, main & footer shifted right */
+@media screen and (min-width: 851px) {
+    body > main,
+    body > footer {
+        transition: margin-left 0.3s ease, width 0.3s ease;
+    }
+
+    body.menu-open > main,
+    body.menu-open > footer {
+        margin-left: 260px;
+        width: calc(100% - 260px);
+    }
+}
+
+/* Mobile screens (<= 850px): never shift or clip main/footer */
+@media screen and (max-width: 850px) {
+    body.menu-open > main,
+    body.menu-open > footer,
+    body > .site-header ~ *:not(.nav-links):not(.telegram-support) {
+        transform: none !important;
+        margin-left: 0 !important;
+        width: 100% !important;
+        max-width: 100% !important;
+    }
+}
+/* =====================================
+   SIDE-BY-SIDE WITHOUT COVERING MAIN
+===================================== */
+
+body.menu-open {
+    display: block;
+}
+
+body.menu-open .site-header .nav-links {
+    position: fixed;
+    top: 85px;
+    left: 0;
+    width: 260px;
+    height: calc(100vh - 85px);
+    transform: translateX(0);
+    visibility: visible;
+    z-index: 2500;
+}
+
+body.menu-open > main,
+body.menu-open > footer {
+    margin-left: 260px;
+    width: calc(100% - 260px);
+    max-width: calc(100% - 260px);
+}
+
+@media screen and (max-width: 850px) {
+    body.menu-open .site-header .nav-links {
+        top: 90px;
+        width: 170px;
+        max-width: 45vw;
+        height: calc(100vh - 90px);
+    }
+
+    body.menu-open > main,
+    body.menu-open > footer {
+        margin-left: 170px;
+        width: calc(100% - 170px);
+        max-width: calc(100% - 170px);
+    }
+
+    body.menu-open .hero-content,
+    body.menu-open .introduction,
+    body.menu-open .about-section,
+    body.menu-open .menu-section,
+    body.menu-open .coffee-details,
+    body.menu-open .services-section,
+    body.menu-open .contact-section,
+    body.menu-open .faq-section {
+        text-align: left;
+        padding-left: 12px;
+        padding-right: 12px;
+    }
+
+    body.menu-open .hero-content h2 {
+        font-size: 22px;
+    }
+
+    body.menu-open .hero-content p,
+    body.menu-open .introduction p {
+        font-size: 14px;
+    }
+}

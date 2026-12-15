@@ -1,0 +1,176 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Bunna Corner | Contact Us</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <!-- Navigation Bar -->
+    <header class="site-header">
+        <nav class="navbar">
+
+            <a href="index.html" class="logo">Bunna Corner</a>
+
+            <button class="menu-toggle" id="menuToggle"
+                    aria-label="Open navigation menu"
+                    aria-expanded="false"
+                    aria-controls="navLinks">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+
+            <ul class="nav-links" id="navLinks">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="about.html">About</a></li>
+                <li><a href="menu.html">Menu</a></li>
+                <li><a href="coffee.html">Coffee</a></li>
+                <li><a href="gallery.html">Gallery</a></li>
+                <li><a href="service.html">Services</a></li>
+                <li><a href="contact.html">Contact</a></li>
+                <li><a href="faq.html">FAQ</a></li>
+            </ul>
+
+        </nav>
+    </header>
+
+    <!-- Main Content -->
+    <main>
+
+        <section class="contact-section">
+
+            <!-- Page Heading -->
+            <div class="contact-heading">
+                <h2>Get in Touch</h2>
+
+                <p>
+                    We'd love to hear from you!
+                    Visit Bunna Corner or send us a message.
+                </p>
+            </div>
+
+            <div class="contact-container">
+
+                <!-- Contact Information -->
+                <div class="contact-info">
+
+                    <h3>Contact Information</h3>
+
+                    <p class="contact-description">
+                        Have a question or want to visit us?
+                        Feel free to contact us.
+                    </p>
+
+                    <div class="contact-detail">
+                        <h4>Our Location</h4>
+                        <p>Addis Ababa, Ethiopia</p>
+                    </div>
+
+                    <div class="contact-detail">
+                        <h4>Phone Number</h4>
+                        <p>
+                            <a href="tel:+251900000000">
+                                +251 900 000 000
+                            </a>
+                        </p>
+                    </div>
+
+                    <div class="contact-detail">
+                        <h4>Email Address</h4>
+                        <p>
+                            <a href="mailto:info@bunnacorner.com">
+                                info@bunnacorner.com
+                            </a>
+                        </p>
+                    </div>
+
+                    <div class="contact-detail">
+                        <h4>Opening Hours</h4>
+                        <p>Monday - Sunday</p>
+                        <p>8:00 AM - 9:00 PM</p>
+                    </div>
+
+                </div>
+
+                <!-- Contact Form -->
+                <div class="contact-form">
+
+                    <h3>Send Us a Message</h3>
+
+                    <p>
+                        Complete the form below.
+                        We would be happy to hear from you.
+                    </p>
+
+                    <form id="contactForm">
+
+                        <label for="name">Full Name</label>
+                        <input
+                            type="text"
+                            id="name"
+                            name="name"
+                            placeholder="Enter your full name"
+                            required
+                        >
+
+                        <label for="email">Email Address</label>
+                        <input
+                            type="email"
+                            id="email"
+                            name="email"
+                            placeholder="Enter your email address"
+                            required
+                        >
+
+                        <label for="phone">Phone Number</label>
+                        <input
+                            type="tel"
+                            id="phone"
+                            name="phone"
+                            placeholder="Enter your phone number"
+                        >
+
+                        <label for="subject">Subject</label>
+                        <input
+                            type="text"
+                            id="subject"
+                            name="subject"
+                            placeholder="Enter the subject"
+                            required
+                        >
+
+                        <label for="message">Your Message</label>
+                        <textarea
+                            id="message"
+                            name="message"
+                            rows="6"
+                            placeholder="Write your message here..."
+                            required
+                        ></textarea>
+
+                        <button type="submit">
+                            Send Message
+                        </button>
+
+                    </form>
+
+                </div>
+
+            </div>
+
+        </section>
+
+    </main>
+
+    <script src="nav.js"></script>
+
+</body>
+</html>

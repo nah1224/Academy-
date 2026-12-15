@@ -1,0 +1,330 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Bunna Corner | Our Menu</title>
+
+    <link rel="stylesheet" href="style.css">
+
+</head>
+
+<body>
+
+    <!-- Header -->
+    
+<header class="site-header">
+    <nav class="navbar">
+
+        <a href="index.html" class="logo">Bunna Corner</a>
+
+        <button class="menu-toggle" id="menuToggle"
+                aria-label="Open navigation menu"
+                aria-expanded="false"
+                aria-controls="navLinks">
+            <span></span>
+            <span></span>
+            <span></span>
+        </button>
+
+        <ul class="nav-links" id="navLinks">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="about.html">About</a></li>
+            <li><a href="menu.html">Menu</a></li>
+            <li><a href="coffee.html">Coffee</a></li>
+            <li><a href="gallery.html">Gallery</a></li>
+            <li><a href="service.html">Services</a></li>
+            <li><a href="contact.html">Contact</a></li>
+            <li><a href="faq.html">FAQ</a></li>
+        </ul>
+
+    </nav>
+</header>
+
+
+    <main class="menu-page">
+
+        <!-- Menu introduction -->
+        <section class="menu-heading">
+            <h2>Our Menu</h2>
+            <p>Enjoy freshly prepared Ethiopian coffee, tea, and delicious snacks.</p>
+        </section>
+
+        <!-- Coffee -->
+        <section class="menu-category">
+            <h3>Coffee</h3>
+
+            <div class="menu-grid">
+
+                <div class="menu-item">
+                    <img src="ethiopian-buna.jpg" alt="Ethiopian Buna">
+                    <h4>Ethiopian Buna</h4>
+                    <p>Traditional Ethiopian coffee with a rich aroma.</p>
+                    <span class="price">80 Birr</span>
+                    <input class="quantity" type="number" min="1" value="1">
+                    <button class="add-to-order" data-name="Ethiopian Buna" data-price="80">
+                        Add to Order
+                    </button>
+                </div>
+
+                <div class="menu-item">
+                    <img src="espresso.jpg" alt="Espresso">
+                    <h4>Espresso</h4>
+                    <p>Strong and rich coffee served in a small cup.</p>
+                    <span class="price">100 Birr</span>
+                    <input class="quantity" type="number" min="1" value="1">
+                    <button class="add-to-order" data-name="Espresso" data-price="100">
+                        Add to Order
+                    </button>
+                </div>
+
+                <div class="menu-item">
+                    <img src="cappuccino.jpg" alt="Cappuccino">
+                    <h4>Cappuccino</h4>
+                    <p>Espresso blended with steamed milk and foam.</p>
+                    <span class="price">120 Birr</span>
+                    <input class="quantity" type="number" min="1" value="1">
+                    <button class="add-to-order" data-name="Cappuccino" data-price="120">
+                        Add to Order
+                    </button>
+                </div>
+
+                <div class="menu-item">
+                    <img src="latte.jpg" alt="Latte">
+                    <h4>Latte</h4>
+                    <p>Smooth espresso with creamy steamed milk.</p>
+                    <span class="price">130 Birr</span>
+                    <input class="quantity" type="number" min="1" value="1">
+                    <button class="add-to-order" data-name="Latte" data-price="130">
+                        Add to Order
+                    </button>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- Tea -->
+        <section class="menu-category">
+            <h3>Tea</h3>
+
+            <div class="menu-grid">
+
+                <div class="menu-item">
+                    <img src="black-tea.jpg" alt="Black Tea">
+                    <h4>Black Tea</h4>
+                    <p>Freshly prepared black tea served hot.</p>
+                    <span class="price">40 Birr</span>
+                    <input class="quantity" type="number" min="1" value="1">
+                    <button class="add-to-order" data-name="Black Tea" data-price="40">
+                        Add to Order
+                    </button>
+                </div>
+
+                <div class="menu-item">
+                    <img src="spiced-tea.jpg" alt="Spiced Tea">
+                    <h4>Spiced Tea</h4>
+                    <p>Traditional tea prepared with aromatic spices.</p>
+                    <span class="price">60 Birr</span>
+                    <input class="quantity" type="number" min="1" value="1">
+                    <button class="add-to-order" data-name="Spiced Tea" data-price="60">
+                        Add to Order
+                    </button>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- Snacks -->
+        <section class="menu-category">
+            <h3>Snacks</h3>
+
+            <div class="menu-grid">
+
+                <div class="menu-item">
+                    <img src="cheese-sandwich.jpg" alt="Cheese Sandwich">
+                    <h4>Cheese Sandwich</h4>
+                    <p>Fresh bread filled with delicious cheese.</p>
+                    <span class="price">150 Birr</span>
+                    <input class="quantity" type="number" min="1" value="1">
+                    <button class="add-to-order" data-name="Cheese Sandwich" data-price="150">
+                        Add to Order
+                    </button>
+                </div>
+
+                <div class="menu-item">
+                    <img src="chocolate-cake.jpg" alt="Chocolate Cake">
+                    <h4>Chocolate Cake</h4>
+                    <p>Soft chocolate cake for a sweet treat.</p>
+                    <span class="price">120 Birr</span>
+                    <input class="quantity" type="number" min="1" value="1">
+                    <button class="add-to-order" data-name="Chocolate Cake" data-price="120">
+                        Add to Order
+                    </button>
+                </div>
+
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Order section -->
+    <section id="orderSection" hidden>
+
+        <h2>Your Order</h2>
+        <p>Review your selected items and complete your order details.</p>
+
+        <div class="order-form-group">
+            <label for="orderType">Order Type</label>
+
+            <select id="orderType">
+                <option value="Dine in">Dine In</option>
+                <option value="Takeaway">Takeaway</option>
+            </select>
+
+            <div id="tableChoice">
+                <label for="tableNumber">Select Table Number</label>
+
+                <select id="tableNumber">
+                    <option value="">Choose your table</option>
+                    <option value="1">Table 1</option>
+                    <option value="2">Table 2</option>
+                    <option value="3">Table 3</option>
+                    <option value="4">Table 4</option>
+                    <option value="5">Table 5</option>
+                    <option value="6">Table 6</option>
+                    <option value="7">Table 7</option>
+                    <option value="8">Table 8</option>
+                    <option value="9">Table 9</option>
+                    <option value="10">Table 10</option>
+                </select>
+            </div>
+        </div>
+
+        <!-- Selected items -->
+        <h3>Selected Items</h3>
+
+        <div class="order-table-wrapper">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Item</th>
+                        <th>Price</th>
+                        <th>Quantity</th>
+                        <th>Subtotal</th>
+                        <th>Action</th>
+                    </tr>
+                </thead>
+
+                <tbody id="orderItems">
+                </tbody>
+            </table>
+        </div>
+
+        <h3>Total: <span id="orderTotal">0 Birr</span></h3>
+
+        <!-- Payment -->
+        <div class="order-form-group">
+            <label for="paymentMethod">Payment Method</label>
+
+            <select id="paymentMethod">
+                <option value="">Choose Payment Method</option>
+                <option value="Cash">Cash at Cafe</option>
+                <option value="Telebirr">Telebirr</option>
+                <option value="CBE">CBE Bank Transfer</option>
+            </select>
+        </div>
+
+        <!-- Payment instructions -->
+        <div id="paymentInstructions" hidden>
+
+            <!-- Telebirr -->
+            <div id="telebirrDetails" class="payment-details" hidden>
+                <h3>Telebirr Payment</h3>
+                <p><strong>Account Name:</strong> Bunna Corner</p>
+                <p><strong>Phone Number:</strong> 09XXXXXXXX</p>
+                <p>Please transfer the total amount to the account above.</p>
+            </div>
+
+            <!-- CBE -->
+            <div id="cbeDetails" class="payment-details" hidden>
+                <h3>CBE Bank Transfer</h3>
+                <p><strong>Bank:</strong> Commercial Bank of Ethiopia</p>
+                <p><strong>Account Name:</strong> Bunna Corner</p>
+                <p><strong>Account Number:</strong> XXXXXXXXXXXX</p>
+                <p>Please transfer the total amount to the account above.</p>
+            </div>
+
+            <!-- Receipt upload -->
+            <div class="receipt-upload-box">
+
+                <label for="paymentReceipt">
+                    Upload Payment Receipt
+                </label>
+
+                <input
+                    type="file"
+                    id="paymentReceipt"
+                    accept="image/png, image/jpeg, image/webp"
+                >
+
+                <p class="receipt-upload-text">
+                    Select a clear screenshot or photo of your payment receipt.
+                    Accepted formats: JPG, PNG, WEBP.
+                    Maximum file size: 5 MB.
+                </p>
+
+                <p id="receiptMessage"></p>
+
+            </div>
+
+        </div>
+
+        <!-- Special instructions -->
+        <div class="order-form-group">
+            <label for="specialInstructions">
+                Special Instructions (Optional)
+            </label>
+
+            <textarea
+                id="specialInstructions"
+                rows="3"
+                placeholder="Any additional requests?"
+            ></textarea>
+        </div>
+
+        <button type="button" id="submitOrder">
+            Submit Order
+        </button>
+
+        <p id="orderMessage"></p>
+
+    </section>
+
+    <!-- Order confirmation -->
+    <section id="orderConfirmation" hidden>
+
+        <h2>Order Confirmation</h2>
+
+        <p>Thank you for choosing Bunna Corner!</p>
+
+        <div id="confirmedOrderDetails">
+        </div>
+
+        <button type="button" id="newOrderButton">
+            Start New Order
+        </button>
+
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <p>&copy; 2026 Bunna Corner. All Rights Reserved.</p>
+    </footer>
+
+    <script src="script.js"></script>
+<script src="nav.js"></script>
+</body>
+</html>
